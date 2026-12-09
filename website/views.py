@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.core.paginator import Paginator
-from django.core.files.storage import default_storage
+
 from django.http import FileResponse, HttpResponseNotFound
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -180,9 +180,17 @@ def home(request):
 
 def download_resume(request):
     """Deliver the currently published resume as a PDF attachment."""
-    profile = PortfolioSettings.objects.filter(pk=1, resume_is_public=True).exclude(resume_file="").first()
-    if not profile or not default_storage.exists(profile.resume_file.name):
+    profile = PortfolioSettings.objects.filter(
+        pk=1,
+        resume_is_public=True
+    ).exclude(resume_file="").first()
+
+    if not profile or not profile.resume_file:
         return HttpResponseNotFound("Resume not available.")
+
+    if not profile.resume_file.storage.exists(profile.resume_file.name):
+        return HttpResponseNotFound("Resume file not found.")
+
     return FileResponse(
         profile.resume_file.open("rb"),
         as_attachment=True,
