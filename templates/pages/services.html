@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services | Amaljith{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/pages/services.css' %}">{% endblock %}
+
+{% block content %}
+<section class="services-intro" aria-labelledby="services-title">
+  <div class="container services-intro__inner">
+    <p class="eyebrow">What I can help with</p>
+    <h1 id="services-title">Thoughtful work<br><em>for the web.</em></h1>
+    <p>From web applications and websites to business automation and interface design, I work across the parts that make a digital experience useful.</p>
+  </div>
+</section>
+
+<section class="services-list" aria-label="Services">
+  <div class="container services-list__grid">
+    {% for service in service_items %}
+    <article class="service-detail-card">
+      <div class="service-detail-card__top"><span>{{ service.number }}</span><span class="service-detail-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-{{ service.icon }}"></use></svg></span></div>
+      <h2>{{ service.title }}</h2>
+      <p>{{ service.description }}</p>
+      <ul aria-label="Related areas">{% for tag in service.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="services-note">
+  <div class="container services-note__inner">
+    <div>
+      <p class="eyebrow">A considered approach</p>
+      <h2>Good work starts<br><em>with understanding.</em></h2>
+    </div>
+    <p>Each project starts by clarifying the goal and what the people using it need. I use AI tools to explore ideas, shape interfaces, and assist implementation, then review and refine the work together.</p>
+  </div>
+</section>
+
+<section class="services-contact">
+  <div class="container services-contact__inner">
+    <p class="eyebrow">Have a project in mind?</p>
+    <h2>Let’s talk through<br><em>what you need.</em></h2>
+    <a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Get in touch <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+  </div>
+</section>
+{% endblock %}

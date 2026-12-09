@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="site-footer__landscape" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1612441804231-77a36b284856?auto=format&amp;fit=crop&amp;w=2000&amp;q=78" alt="" width="2000" height="900" loading="lazy" decoding="async">
+    <span></span>
+  </div>
+  <div class="container site-footer__content">
+    <div class="site-footer__brand">
+      <a class="site-footer__wordmark" href="{% url 'website:home' %}" aria-label="Amaljith A M, back to home">Amaljith A M<span>.</span></a>
+      <p>Web Developer · Python Django · WordPress</p>
+      <small>WhatsApp Business Automation · UI Design · AI-Assisted Design &amp; Development</small>
+      <p class="site-footer__location">Kerala, India</p>
+    </div>
+
+    <div class="site-footer__divider"></div>
+    <div class="site-footer__links">
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="{% url 'website:home' %}">Home</a>
+        <a href="{% url 'website:about' %}">About me</a>
+        <a href="{% url 'website:projects' %}">Portfolio</a>
+        <a href="{% url 'website:experience' %}">Experience</a>
+      </nav>
+      <nav aria-label="Services">
+        <h2>Services</h2>
+        <a href="{% url 'website:services' %}">Python &amp; Django</a>
+        <a href="{% url 'website:services' %}">WordPress</a>
+        <a href="{% url 'website:services' %}">WhatsApp automation</a>
+        <a href="{% url 'website:services' %}">UI design</a>
+      </nav>
+      <nav aria-label="Get in touch">
+        <h2>Get in touch</h2>
+        <a href="{% url 'website:contact' %}">Contact</a>
+        <a href="{% url 'website:contact' %}">Start a project</a>
+      </nav>
+      <nav aria-label="Social profiles">
+        <h2>Elsewhere</h2>
+        <a href="https://www.linkedin.com/in/amaljith-a-dev" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--linkedin" aria-hidden="true"><use href="#icon-linkedin"></use></svg> LinkedIn</a>
+        <a href="https://github.com/amal-jith" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--github" aria-hidden="true"><use href="#icon-github"></use></svg> GitHub</a>
+        <a href="https://www.instagram.com/inspired_by_amal/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--instagram" aria-hidden="true"><use href="#icon-instagram"></use></svg> Instagram</a>
+        <a href="https://www.behance.net/createwithamal" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--behance" aria-hidden="true"><use href="#icon-behance"></use></svg> Behance</a>
+        <a href="https://www.freecodecamp.org/amal_jith" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--freecodecamp" aria-hidden="true"><use href="#icon-freecodecamp"></use></svg> freeCodeCamp</a>
+      </nav>
+    </div>
+  </div>
+  <div class="site-footer__watermark" aria-hidden="true">AMALJITH</div>
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <small>© {% now "Y" %} Amaljith A M · All rights reserved</small>
+      <a href="https://unsplash.com/photos/green-mountains-under-blue-sky-during-daytime-I_n_b44cqhk" target="_blank" rel="noreferrer">Landscape photo by Simon Lohmann on Unsplash</a>
+    </div>
+  </div>
+</footer>

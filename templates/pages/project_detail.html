@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Portfolio | Amaljith A M{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/pages/project-detail.css' %}">{% endblock %}
+
+{% block content %}
+<article class="project-detail" aria-labelledby="project-title">
+  <header class="project-detail__intro">
+    <div class="container">
+      <nav class="project-detail__breadcrumb" aria-label="Breadcrumb"><a href="{% url 'website:projects' %}"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Portfolio</a><span aria-hidden="true">/</span><span>{{ project.title }}</span></nav>
+      <p class="eyebrow">{{ project.category|default:"Selected work" }}</p>
+      <h1 id="project-title">{{ project.title }}</h1>
+      <p class="project-detail__summary">{{ project.description }}</p>
+      <div class="project-detail__actions">
+        {% if project.live_url %}<a class="pill-button pill-button--dark" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Visit live project <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}
+        {% if project.source_url %}<a class="pill-button pill-button--light" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">View source code <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if project.image %}<figure class="project-detail__cover container">
+    <img src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" width="1600" height="1000" fetchpriority="high" decoding="async">
+  </figure>{% endif %}
+
+  <div class="container project-detail__content">
+    <aside class="project-detail__facts" aria-label="Project details">
+      <h2>Project details</h2>
+      {% if project.role %}<div><span>My role</span><p>{{ project.role }}</p></div>{% endif %}
+      {% if project.category %}<div><span>Category</span><p>{{ project.category }}</p></div>{% endif %}
+      {% if project.tools %}<div><span>Built with</span><ul>{% for tool in project.tools %}<li>{{ tool }}</li>{% endfor %}</ul></div>{% endif %}
+    </aside>
+    <div class="project-detail__story">
+      <section aria-labelledby="project-overview-title">
+        <p class="eyebrow">Overview</p>
+        <h2 id="project-overview-title">A closer look<br><em>at the work.</em></h2>
+        <p>{{ project.description }}</p>
+      </section>
+      {% if project.challenge %}<section aria-labelledby="project-challenge-title"><p class="eyebrow">The challenge</p><h2 id="project-challenge-title">What needed<br><em>to be solved.</em></h2><p>{{ project.challenge|linebreaksbr }}</p></section>{% endif %}
+      {% if project.approach %}<section aria-labelledby="project-approach-title"><p class="eyebrow">The approach</p><h2 id="project-approach-title">How I shaped<br><em>the solution.</em></h2><p>{{ project.approach|linebreaksbr }}</p></section>{% endif %}
+      {% if project.outcome %}<section aria-labelledby="project-outcome-title"><p class="eyebrow">The outcome</p><h2 id="project-outcome-title">What came<br><em>of the work.</em></h2><p>{{ project.outcome|linebreaksbr }}</p></section>{% endif %}
+    </div>
+  </div>
+
+  <footer class="project-detail__footer">
+    <div class="container project-detail__footer-inner">
+      <div><p class="eyebrow">More selected work</p><h2>Have a project<br><em>in mind?</em></h2></div>
+      <div class="project-detail__footer-actions"><a class="pill-button pill-button--light" href="{% url 'website:projects' %}"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Back to portfolio</a><a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Let’s talk <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></div>
+    </div>
+  </footer>
+</article>
+{% endblock %}

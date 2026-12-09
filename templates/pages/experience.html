@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Experience &amp; Certifications | Amaljith{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/pages/experience.css' %}">{% endblock %}
+
+{% block content %}
+<section class="experience-intro" aria-labelledby="experience-title">
+  <div class="container experience-intro__inner">
+    <p class="eyebrow">The journey so far</p>
+    <h1 id="experience-title">Built through practice,<br><em>shaped by curiosity.</em></h1>
+    <p>Experience and credentials that shape my approach to web development, interface design, and AI-assisted workflows.</p>
+  </div>
+</section>
+
+<section class="experience-work" aria-labelledby="work-history-title">
+  <div class="container experience-work__inner">
+    <div class="experience-section__heading experience-section__heading--row">
+      <p class="eyebrow">01 / Work history</p>
+      <h2 id="work-history-title">Where I’ve <em>contributed.</em></h2>
+    </div>
+    <div class="experience-timeline">
+      {% for entry in experience_entries %}
+      <article class="experience-timeline__entry">
+        <div class="experience-timeline__date">
+          {% if entry.start_date %}<span>{{ entry.start_date|date:"M Y" }}</span>{% else %}<span>Experience</span>{% endif %}
+          {% if entry.is_current %}<small>Present</small>{% elif entry.end_date %}<small>Through {{ entry.end_date|date:"M Y" }}</small>{% endif %}
+        </div>
+        <span class="experience-timeline__marker" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+        <div class="experience-company">
+          <div class="experience-company__topline"><p class="experience-company__label">Professional experience</p>{% if entry.location %}<span class="experience-company__location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>{{ entry.location }}</span>{% endif %}</div>
+          <h3>{{ entry.organization }}</h3>
+          {% if entry.role_title %}<p class="experience-company__role">{{ entry.role_title }}</p>{% endif %}
+          {% if entry.description %}<p class="experience-company__description">{{ entry.description }}</p>{% endif %}
+        </div>
+      </article>
+      {% empty %}<p class="experience-empty">Experience entries will appear here when published.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="experience-certifications" aria-labelledby="certifications-title">
+  <div class="container experience-certifications__layout">
+    <div class="experience-section__heading experience-certifications__heading">
+      <p class="eyebrow">02 / Continued learning</p>
+      <h2 id="certifications-title">Curiosity,<br><em>put into practice.</em></h2>
+      <p>Courses and credentials that help me keep learning and expanding my craft.</p>
+    </div>
+    <div class="experience-certifications__grid">
+      {% for credential in certifications %}
+      <article class="experience-credential">
+        <span class="experience-credential__index">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div>
+          <p class="experience-credential__issuer">{{ credential.issuer }} <span aria-hidden="true">·</span> {{ credential.issued }}</p>
+          <h3>{{ credential.name }}</h3>
+        </div>
+        {% if credential.credential_url %}<a class="experience-credential__link" href="{{ credential.credential_url }}" target="_blank" rel="noreferrer" aria-label="View {{ credential.name }} credential"><svg class="icon experience-credential__icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% else %}<svg class="icon experience-credential__icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>{% endif %}
+      </article>
+      {% empty %}<p class="experience-empty">Certifications will appear here when published.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="experience-contact">
+  <div class="container experience-contact__inner">
+    <p class="eyebrow">Let’s build something</p>
+    <h2>Good work starts<br><em>with a conversation.</em></h2>
+    <a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Contact me <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+  </div>
+</section>
+{% endblock %}

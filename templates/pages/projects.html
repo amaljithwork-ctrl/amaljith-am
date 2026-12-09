@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Portfolio | Amaljith{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/pages/projects.css' %}">{% endblock %}
+
+{% block content %}
+<section class="projects-intro" aria-labelledby="projects-title">
+  <div class="container projects-intro__inner">
+    <p class="eyebrow">Selected work</p>
+    <h1 id="projects-title">Ideas made<br><em>visible.</em></h1>
+    <p>A selection of web application concepts and builds, created through thoughtful design and development workflows that use AI tools where they help. Project notes will be expanded as confirmed details become available.</p>
+  </div>
+</section>
+<section class="projects-list" aria-label="Portfolio projects">
+  <div class="container projects-toolbar">
+    <nav class="project-filters" aria-label="Filter projects by category">
+      <a class="project-filter{% if not selected_category %} is-active{% endif %}" href="{% url 'website:projects' %}"{% if not selected_category %} aria-current="true"{% endif %}>All work</a>
+      {% for category in category_options %}<a class="project-filter{% if selected_category == category %} is-active{% endif %}" href="?category={{ category|urlencode }}"{% if selected_category == category %} aria-current="true"{% endif %}>{{ category }}</a>{% endfor %}
+    </nav>
+    <p class="projects-count">{{ page_obj.paginator.count }} project{{ page_obj.paginator.count|pluralize }}</p>
+  </div>
+  <div class="container projects-list__grid">
+    {% for project in project_candidates %}
+    <article class="projects-card">
+      <div class="projects-card__topline"><span>{{ project.category|default:"Project" }}</span><span>{{ project.number }}</span></div>
+      <div class="projects-card__image"><img src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" width="1200" height="760" loading="lazy" decoding="async"></div>
+      <div class="projects-card__body">
+        <div><h2>{{ project.title }}</h2><p>{{ project.description }}</p></div>
+        <ul aria-label="Technologies">{% for tool in project.tools %}<li>{{ tool }}</li>{% endfor %}</ul>
+        <div class="projects-card__actions"><a href="{% url 'website:project_detail' project.slug %}">Read case study <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live site <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}{% if project.source_url %}<a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">Source code <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}</div>
+      </div>
+    </article>
+    {% endfor %}
+    {% if not project_candidates %}<p class="projects-empty">Selected project case studies will appear here as they’re published.</p>{% endif %}
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}<nav class="container projects-pagination" aria-label="Portfolio pagination">
+    {% if page_obj.has_previous %}<a href="?{% if selected_category %}category={{ selected_category|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Previous</a>{% else %}<span class="is-disabled"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Previous</span>{% endif %}
+    <span class="projects-pagination__status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?{% if selected_category %}category={{ selected_category|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>{% else %}<span class="is-disabled">Next <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>{% endif %}
+  </nav>{% endif %}
+</section>
+<section class="projects-contact">
+  <div class="container projects-contact__inner">
+    <p class="eyebrow">Have an idea?</p>
+    <h2>Let’s make it<br><em>work on the web.</em></h2>
+    <a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Start a conversation <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+  </div>
+</section>
+{% endblock %}

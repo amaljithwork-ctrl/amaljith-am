@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Amaljith | Web Developer{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/pages/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="about-hero" aria-labelledby="about-title">
+  <div class="container about-hero__inner">
+    <div class="about-hero__copy">
+      <p class="eyebrow">A little more about me</p>
+      <h1 id="about-title">Building for the web,<br><em>with intent.</em></h1>
+      <p class="about-hero__lead">I’m Amaljith, a web developer based in Kerala, India. I work with Python, Django and WordPress, and also focus on WhatsApp Business automation and UI design. I use AI tools across design and development, guiding the results with my own judgment.</p>
+      <div class="about-hero__facts" aria-label="Profile">
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> Python &amp; Django</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-window"></use></svg> WordPress &amp; UI Design</span>
+        <span><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Kerala, India</span>
+      </div>
+      <a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Get in touch <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+    </div>
+    <div class="about-hero__portrait-wrap">
+      <span class="about-hero__portrait-glow" aria-hidden="true"></span>
+      <img class="about-hero__portrait" src="{% static 'images/amaljith-portrait.webp' %}" alt="Portrait of Amaljith" width="1200" height="904" fetchpriority="high" decoding="async">
+      <span class="about-hero__portrait-caption">Amaljith A M <span aria-hidden="true">·</span> Kerala, India</span>
+    </div>
+  </div>
+</section>
+
+<section class="about-story section-frame" aria-labelledby="about-story-title">
+  <div class="container about-story__inner">
+    <p class="eyebrow">My approach</p>
+    <h2 id="about-story-title">Good web work starts with<br><em>clear thinking.</em></h2>
+    <div class="about-story__copy">
+      <p>I work with Python and Django to build web applications, and WordPress to create and customize websites. I also use Figma to explore interface ideas before bringing them into the browser.</p>
+      <p>My process moves between design and development: shaping clear layouts, implementing them with HTML, CSS, JavaScript, and Bootstrap, and refining the responsive details across screen sizes.</p>
+      <p>AI tools are part of that workflow—from exploring design directions to assisting with implementation. I review, adapt, and test the work so each decision still serves the people using it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-skills" aria-labelledby="about-skills-title">
+  <div class="container">
+    <div class="about-section-heading">
+      <p class="eyebrow">What I work with</p>
+      <h2 id="about-skills-title">A practical stack,<br><em>built over time.</em></h2>
+    </div>
+    <div class="about-skill-grid">
+      {% for group in skill_groups %}
+      <article class="about-skill-card">
+        <span class="about-skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-{{ group.icon }}"></use></svg></span>
+        <h3>{{ group.title }}</h3>
+        <ul>{% for item in group.items %}<li>{{ item }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="about-experience section-frame" aria-labelledby="about-experience-title">
+  <div class="container about-experience__inner">
+    <div class="about-section-heading about-section-heading--left">
+      <p class="eyebrow">Experience</p>
+      <h2 id="about-experience-title">Learning through<br><em>real work.</em></h2>
+      <p>Professional experience and the work that continues to shape my practice.</p>
+    </div>
+    {% for entry in experience_entries %}
+    <article class="about-experience-card">
+      <span class="about-experience-card__marker" aria-hidden="true"></span>
+      <p class="about-experience-card__label">Professional experience</p>
+      <h3>{{ entry.organization }}</h3>
+      {% if entry.role_title %}<p>{{ entry.role_title }}</p>{% endif %}
+      {% if entry.location %}<p class="about-experience-card__location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> {{ entry.location }}</p>{% endif %}
+      {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+      {% if entry.start_date %}<p>{{ entry.start_date|date:"M Y" }}{% if entry.is_current %} – Present{% elif entry.end_date %} – {{ entry.end_date|date:"M Y" }}{% endif %}</p>{% endif %}
+    </article>
+    {% empty %}<p class="about-experience-card">Experience entries will appear here when published.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="about-contact" aria-labelledby="about-contact-title">
+  <div class="container about-contact__inner">
+    <p class="eyebrow">Have a project in mind?</p>
+    <h2 id="about-contact-title">Let’s talk about<br><em>what you’re building.</em></h2>
+    <a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Contact me <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+  </div>
+</section>
+{% endblock %}

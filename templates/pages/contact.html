@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact | Amaljith A M{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/pages/contact.css' %}">{% endblock %}
+
+{% block content %}
+<section class="contact-page" aria-labelledby="contact-title">
+  <div class="container contact-page__layout">
+    <div class="contact-page__intro">
+      <p class="eyebrow">Contact</p>
+      <h1 id="contact-title">Let’s talk about<br><em>what you’re building.</em></h1>
+      <p>Share a little about your project, what you have in mind, and how I can reach you. I use AI tools across design and development to help explore ideas and move thoughtfully from concept to build.</p>
+      <div class="contact-page__signature"><span class="contact-page__avatar"><img src="{% static 'images/amaljith-portrait.webp' %}" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span><strong>Amaljith A M</strong><small>Web Developer · Kerala, India</small></span></div>
+      <div class="contact-socials" aria-label="Social profiles">
+        <p>Find me online</p>
+        <a href="https://www.linkedin.com/in/amaljith-a-dev" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--linkedin" aria-hidden="true"><use href="#icon-linkedin"></use></svg><span>LinkedIn</span><svg class="icon contact-socials__arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="https://github.com/amal-jith" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--github" aria-hidden="true"><use href="#icon-github"></use></svg><span>GitHub</span><svg class="icon contact-socials__arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="https://www.instagram.com/inspired_by_amal/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--instagram" aria-hidden="true"><use href="#icon-instagram"></use></svg><span>Instagram</span><svg class="icon contact-socials__arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="https://www.behance.net/createwithamal" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--behance" aria-hidden="true"><use href="#icon-behance"></use></svg><span>Behance</span><svg class="icon contact-socials__arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <a href="https://www.freecodecamp.org/amal_jith" target="_blank" rel="noopener noreferrer"><svg class="icon social-brand-icon social-brand-icon--freecodecamp" aria-hidden="true"><use href="#icon-freecodecamp"></use></svg><span>freeCodeCamp</span><svg class="icon contact-socials__arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+      </div>
+    </div>
+
+    <form class="contact-form" method="post" action="{% url 'website:contact' %}" aria-label="Project enquiry form">
+      {% csrf_token %}
+      {% if messages %}<div class="contact-form__messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+      <div class="contact-honeypot" aria-hidden="true"><label for="id_company_website">{{ form.company_website.label }}</label>{{ form.company_website }}</div>
+      {% if form.non_field_errors %}<div class="contact-field__errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="contact-form__heading"><span class="eyebrow">Project enquiry</span><span class="contact-form__step">01 / 01</span></div>
+      <div class="contact-form__row">
+        <div class="contact-field">
+          <label for="id_full_name">{{ form.full_name.label }} <span aria-hidden="true">*</span></label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}<div class="contact-field__errors" role="alert">{{ form.full_name.errors }}</div>{% endif %}
+        </div>
+        <div class="contact-field">
+          <label for="id_email">{{ form.email.label }} <span aria-hidden="true">*</span></label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="contact-field__errors" role="alert">{{ form.email.errors }}</div>{% endif %}
+        </div>
+      </div>
+      <div class="contact-form__row">
+        <div class="contact-field">
+          <label for="id_phone">{{ form.phone.label }}</label>
+          {{ form.phone }}
+          {% if form.phone.errors %}<div class="contact-field__errors" role="alert">{{ form.phone.errors }}</div>{% endif %}
+        </div>
+        <div class="contact-field">
+          <label for="id_service">{{ form.service.label }}</label>
+          {{ form.service }}
+          {% if form.service.errors %}<div class="contact-field__errors" role="alert">{{ form.service.errors }}</div>{% endif %}
+        </div>
+      </div>
+      <div class="contact-field">
+        <label for="id_message">{{ form.message.label }} <span aria-hidden="true">*</span></label>
+        {{ form.message }}
+        {% if form.message.errors %}<div class="contact-field__errors" role="alert">{{ form.message.errors }}</div>{% endif %}
+      </div>
+      <button class="pill-button pill-button--dark contact-form__submit" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></button>
+      <p class="contact-form__note">Fields marked with * are required.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

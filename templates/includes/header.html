@@ -1,0 +1,20 @@
+{% load static %}
+<header class="site-header">
+  <div class="container site-header__inner site-header__inner--cluster{% if request.resolver_match.url_name == 'home' %} site-header__inner--home{% endif %}">
+    <a class="home-header__avatar" href="{% url 'website:home' %}" aria-label="Amaljith, home">
+      <img src="{% static 'images/amaljith-portrait.webp' %}" alt="" width="44" height="44">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="{% if request.resolver_match.url_name == 'home' %}#top{% else %}{% url 'website:home' %}#top{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><svg class="icon"><use href="#icon-home"></use></svg><span>Home</span></a>
+      <a href="{% url 'website:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}><svg class="icon"><use href="#icon-user"></use></svg><span>About me</span></a>
+      <a href="{% url 'website:projects' %}" {% if request.resolver_match.url_name == 'projects' or request.resolver_match.url_name == 'project_detail' %}aria-current="page"{% endif %}><svg class="icon"><use href="#icon-grid"></use></svg><span>Portfolio</span></a>
+      <a href="{% if request.resolver_match.url_name == 'home' %}#services{% else %}{% url 'website:services' %}{% endif %}" {% if request.resolver_match.url_name == 'services' %}aria-current="page"{% endif %}><svg class="icon"><use href="#icon-layers"></use></svg><span>Services</span></a>
+      <a href="{% url 'website:experience' %}" {% if request.resolver_match.url_name == 'experience' %}aria-current="page"{% endif %}><svg class="icon"><use href="#icon-flow"></use></svg><span>Experience</span></a>
+      <a href="{% url 'website:contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}><svg class="icon"><use href="#icon-mail"></use></svg><span>Contact</span></a>
+    </nav>
+    <a class="home-header__contact" href="{% url 'website:contact' %}" aria-label="Contact Amaljith"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
+  </div>
+</header>
