@@ -11,6 +11,7 @@ dependencies = [
     "whitenoise>=6.12,<7",
     "dj-database-url>=2.3,<4",
     "psycopg[binary]>=3.2,<4",
+    "django-cloudinary-storage @ git+https://github.com/klis87/django-cloudinary-storage.git",
 ]
 
 [tool.vercel.scripts]
