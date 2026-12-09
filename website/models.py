@@ -4,6 +4,9 @@ from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.db import models
 
+from cloudinary_storage.storage import RawMediaCloudinaryStorage
+
+
 
 class PortfolioProject(models.Model):
     title = models.CharField(max_length=140)
