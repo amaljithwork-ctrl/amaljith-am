@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .emailing import send_contact_notification
 from .forms import ContactForm
-from .models import Certification, ContactMessage, ExperienceEntry, PortfolioProject, PortfolioSettings, Testimonial
+from .models import Certification, ContactMessage, ExperienceEntry, PortfolioProject, PortfolioSettings, Technology, Testimonial
 
 
 def foundation(request, page_title="Home", slug=None):
@@ -129,16 +129,7 @@ def contact(request):
 
 def home(request):
     """Render the approved Home page using only confirmed portfolio details."""
-    technologies = [
-        {"name": "Python", "slug": "python", "logo_slug": "python", "brand_color": "3776AB"},
-        {"name": "Django", "slug": "django", "logo_slug": "django", "brand_color": "092E20"},
-        {"name": "HTML5", "slug": "html", "logo_slug": "html5", "brand_color": "E34F26"},
-        {"name": "CSS3", "slug": "css", "logo_slug": "css", "brand_color": "1572B6"},
-        {"name": "JavaScript", "slug": "javascript", "logo_slug": "javascript", "brand_color": "000000"},
-        {"name": "Bootstrap", "slug": "bootstrap", "logo_slug": "bootstrap", "brand_color": "7952B3"},
-        {"name": "WordPress", "slug": "wordpress", "logo_slug": "wordpress", "brand_color": "21759B"},
-        {"name": "Figma", "slug": "figma", "logo_slug": "figma", "brand_color": "F24E1E"},
-    ]
+    technologies = Technology.objects.filter(is_active=True)
     services = [
         {
             "icon": "code",

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Amaljith — Web Developer | Python, Django &amp; WordPress{% endblock %}
+{% block title %}Amaljith — AI-Assisted Django &amp; WordPress Developer{% endblock %}
 {% block extra_head %}
   <link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
 {% endblock %}
@@ -14,9 +14,9 @@
     <span class="home-hero__glow"></span>
   </div>
   <div class="home-hero__copy" data-entrance>
-    <p class="home-hero__eyebrow"><span>Full-Stack Developer</span><span class="home-hero__separator" aria-hidden="true">·</span><span>AI-Assisted Design &amp; Development</span></p>
+    <p class="home-hero__eyebrow"><span>Full-Stack Web Developer</span><span class="home-hero__separator" aria-hidden="true">·</span><span>AI-Assisted Development</span></p>
     <h1 id="home-title">Hi, I’m Amaljith.<br><em>I build for the web.</em></h1>
-    <p class="home-hero__summary">I build with Django and WordPress, design clear interfaces, and automate business messaging.</p>
+    <p class="home-hero__summary">AI-assisted Django web applications, WordPress websites, and thoughtful Figma designs.</p>
     <div class="home-hero__actions">
       <a class="pill-button pill-button--dark" href="{% url 'website:contact' %}">Hire me <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
       {% if resume_settings %}<a class="pill-button pill-button--light" href="{% url 'website:download_resume' %}" aria-label="Download Amaljith A M’s resume">My Resume <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>{% else %}<span class="pill-button pill-button--light home-resume-unavailable" aria-disabled="true" title="A resume file hasn’t been added yet">My Resume <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></span>{% endif %}
@@ -31,7 +31,7 @@
 <section class="home-intro section-frame" id="introduction" aria-labelledby="intro-title">
   <div class="container home-intro__inner" data-reveal>
     <p class="eyebrow home-intro__eyebrow">About me</p>
-    <h2 id="intro-title">I’m <em>Amaljith</em>, building reliable web applications with <span class="inline-tech-mark inline-tech-mark--code" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span> <em>Python &amp; Django</em>, crafting responsive websites with <span class="inline-tech-mark inline-tech-mark--figma" aria-hidden="true">F</span> <em>WordPress &amp; Figma.</em></h2>
+    <h2 id="intro-title">I’m <em>Amaljith</em>, building web applications with <span class="inline-tech-mark inline-tech-mark--code" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span> <em>Python &amp; Django</em>, creating <em>WordPress</em> websites, and shaping interfaces in <span class="inline-tech-mark inline-tech-mark--figma" aria-hidden="true">F</span> <em>Figma</em> with AI-assisted design and development.</h2>
     <a class="pill-button pill-button--dark home-intro__button" href="{% url 'website:about' %}"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg> About me</a>
   <div class="home-tech" aria-label="Stack I build with">
       <div class="home-tech__label"><p>Stack I build with</p><button class="marquee-toggle" type="button" data-marquee-toggle="#stack-logos" data-marquee-name="stack logos" aria-pressed="false" aria-label="Pause stack logos"><svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg></button></div>

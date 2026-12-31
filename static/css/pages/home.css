@@ -420,6 +420,7 @@
 @keyframes continuous-marquee { from { transform: translateX(0); } to { transform: translateX(var(--marquee-offset, -50%)); } }
 .home-tech__group { display: flex; flex: 0 0 auto; align-items: center; gap: clamp(1.4rem, 4vw, 3rem); margin: 0; padding: .3rem 3rem .3rem 0; list-style: none; }
 .home-tech__group .tech-logo { width: 3.6rem; height: 3.6rem; display: grid; flex: 0 0 auto; place-items: center; padding: .35rem; border: 1px solid #f1efeb; border-radius: .9rem; background: #fff; box-shadow: none; transform: none; transition: none; }
+.tech-logo__fallback { color: var(--color-text); font-size: 1.35rem; font-weight: 700; line-height: 1; }
 .home-tech__group .tech-logo:nth-child(4n + 1) { rotate: -6deg; }
 .home-tech__group .tech-logo:nth-child(4n + 2) { rotate: 5deg; translate: 0 -.25rem; }
 .home-tech__group .tech-logo:nth-child(4n + 3) { rotate: -3deg; translate: 0 .15rem; }

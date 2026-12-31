@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Certification, ContactMessage, ExperienceEntry, PortfolioProject, PortfolioSettings, Testimonial
+from .models import Certification, ContactMessage, ExperienceEntry, PortfolioProject, PortfolioSettings, Technology, Testimonial
 
 admin.site.site_header = "Amaljith Portfolio Dashboard"
 admin.site.site_title = "Portfolio Admin"
@@ -77,3 +77,12 @@ class PortfolioSettingsAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return not PortfolioSettings.objects.exists()
+
+
+@admin.register(Technology)
+class TechnologyAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "is_active", "display_order")
+    list_editable = ("is_active", "display_order")
+    list_filter = ("is_active",)
+    search_fields = ("name", "slug")
+    prepopulated_fields = {"slug": ("name",)}

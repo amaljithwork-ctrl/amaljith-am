@@ -167,3 +167,25 @@ class PortfolioSettings(models.Model):
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
+
+
+class Technology(models.Model):
+    name = models.CharField(max_length=80)
+    slug = models.SlugField(max_length=80, unique=True)
+    logo_slug = models.SlugField(max_length=80, blank=True, help_text="Optional built-in logo key. Leave blank when uploading a logo below.")
+    logo_file = models.FileField(
+        upload_to="technology-logos/",
+        blank=True,
+        validators=[FileExtensionValidator(["svg", "png", "webp"])],
+        help_text="Upload an SVG, PNG, or WebP brand mark. Uploaded logos take precedence over built-in logos.",
+    )
+    is_active = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ("display_order", "name")
+        verbose_name = "technology / tool"
+        verbose_name_plural = "technologies and tools"
+
+    def __str__(self):
+        return self.name
