@@ -1,4 +1,5 @@
 from django.contrib import admin
+from unfold.admin import ModelAdmin
 
 from .models import Certification, ContactMessage, ExperienceEntry, PortfolioProject, PortfolioSettings, Technology, Testimonial
 
@@ -8,7 +9,7 @@ admin.site.index_title = "Manage portfolio content"
 
 
 @admin.register(PortfolioProject)
-class PortfolioProjectAdmin(admin.ModelAdmin):
+class PortfolioProjectAdmin(ModelAdmin):
     list_display = ("title", "category", "featured", "is_published", "display_order", "updated_at")
     list_filter = ("is_published", "featured", "category")
     list_editable = ("featured", "display_order")
@@ -24,7 +25,7 @@ class PortfolioProjectAdmin(admin.ModelAdmin):
 
 
 @admin.register(ExperienceEntry)
-class ExperienceEntryAdmin(admin.ModelAdmin):
+class ExperienceEntryAdmin(ModelAdmin):
     list_display = ("organization", "role_title", "location", "start_date", "end_date", "is_current", "is_published")
     list_filter = ("is_published", "is_current")
     list_editable = ("is_published",)
@@ -33,7 +34,7 @@ class ExperienceEntryAdmin(admin.ModelAdmin):
 
 
 @admin.register(Certification)
-class CertificationAdmin(admin.ModelAdmin):
+class CertificationAdmin(ModelAdmin):
     list_display = ("name", "issuer", "issued", "is_published", "display_order")
     list_filter = ("is_published", "issuer")
     list_editable = ("is_published", "display_order")
@@ -41,7 +42,7 @@ class CertificationAdmin(admin.ModelAdmin):
 
 
 @admin.register(Testimonial)
-class TestimonialAdmin(admin.ModelAdmin):
+class TestimonialAdmin(ModelAdmin):
     list_display = ("client_name", "client_role", "is_published", "display_order", "created_at")
     list_filter = ("is_published",)
     list_editable = ("is_published", "display_order")
@@ -50,7 +51,7 @@ class TestimonialAdmin(admin.ModelAdmin):
 
 
 @admin.register(ContactMessage)
-class ContactMessageAdmin(admin.ModelAdmin):
+class ContactMessageAdmin(ModelAdmin):
     list_display = ("full_name", "email", "service", "status", "email_status", "received_at")
     list_filter = ("status", "email_status", "received_at")
     search_fields = ("full_name", "email", "phone", "service", "message")
@@ -70,7 +71,7 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
 
 @admin.register(PortfolioSettings)
-class PortfolioSettingsAdmin(admin.ModelAdmin):
+class PortfolioSettingsAdmin(ModelAdmin):
     list_display = ("full_name", "resume_is_public", "updated_at")
     fields = ("full_name", "resume_file", "resume_is_public", "updated_at")
     readonly_fields = ("updated_at",)
@@ -80,7 +81,7 @@ class PortfolioSettingsAdmin(admin.ModelAdmin):
 
 
 @admin.register(Technology)
-class TechnologyAdmin(admin.ModelAdmin):
+class TechnologyAdmin(ModelAdmin):
     list_display = ("name", "slug", "is_active", "display_order")
     list_editable = ("is_active", "display_order")
     list_filter = ("is_active",)

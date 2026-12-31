@@ -1,6 +1,6 @@
 # Amaljith Portfolio
 
-Django portfolio site with a Jazzmin-styled admin dashboard managing projects, experience entries, testimonials, contact enquiries, and resume upload.
+Django portfolio site with a Django Unfold admin dashboard managing projects, technologies, experience entries, testimonials, contact enquiries, and resume upload.
 
 ## Local setup
 
@@ -15,7 +15,7 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/`. The Jazzmin admin dashboard is at `/admin/`.
+Open `http://127.0.0.1:8000/`. The Django Unfold admin dashboard is at `/admin/`.
 
 The initial migration adds the confirmed Softzane Solutions experience entry. Its role and dates remain blank until confirmed. Projects and testimonials are not seeded with unverified or placeholder content; add and publish them in Django Admin when their details and permission are confirmed.
 

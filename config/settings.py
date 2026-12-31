@@ -31,7 +31,7 @@ for hostname in deployment_hosts:
             ALLOWED_HOSTS.append(hostname)
 
 INSTALLED_APPS = [
-    "jazzmin",
+    "unfold",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -43,37 +43,52 @@ INSTALLED_APPS = [
     "cloudinary",
 ]
 
-JAZZMIN_SETTINGS = {
-    "site_title": "Amaljith Admin",
-    "site_header": "Amaljith A M",
-    "site_brand": "Amaljith A M",
-    "welcome_sign": "Manage your portfolio content",
-    "copyright": "Amaljith A M",
-    "show_ui_builder": False,
-    "navigation_expanded": True,
-    "custom_css": "css/admin.css",
-    "order_with_respect_to": [
-        "website.portfolioproject",
-        "website.technology",
-        "website.experienceentry",
-        "website.testimonial",
-        "website.contactmessage",
-        "website.portfoliosettings",
-    ],
-    "icons": {
-        "website": "fas fa-id-card",
-        "website.portfolioproject": "fas fa-briefcase",
-        "website.technology": "fas fa-layer-group",
-        "website.experienceentry": "fas fa-building",
-        "website.testimonial": "fas fa-quote-right",
-        "website.contactmessage": "fas fa-inbox",
-        "website.portfoliosettings": "fas fa-file-pdf",
+UNFOLD = {
+    "SITE_TITLE": "Amaljith Portfolio Dashboard",
+    "SITE_HEADER": "Amaljith A M",
+    "SITE_SUBHEADER": "Portfolio management",
+    "SITE_SYMBOL": "dashboard",
+    "SITE_URL": "/",
+    "THEME": "light",
+    "THEME_ACCENT": "orange",
+    "THEME_BASE": "stone",
+    "BORDER_RADIUS": "12px",
+    "COLORS": {
+        "base": {
+            "50": "oklch(98.5% .006 80)",
+            "100": "oklch(96.8% .008 78)",
+            "200": "oklch(92.8% .012 76)",
+            "300": "oklch(87.5% .016 74)",
+            "400": "oklch(70.5% .02 72)",
+            "500": "oklch(56% .022 70)",
+            "600": "oklch(45% .022 68)",
+            "700": "oklch(37% .02 66)",
+            "800": "oklch(28% .018 64)",
+            "900": "oklch(21% .016 62)",
+            "950": "oklch(14% .012 60)",
+        },
+        "primary": {
+            "50": "oklch(98% .012 45)",
+            "100": "oklch(95% .03 45)",
+            "200": "oklch(90% .06 43)",
+            "300": "oklch(83% .11 41)",
+            "400": "oklch(74% .15 39)",
+            "500": "oklch(67% .18 37)",
+            "600": "oklch(61% .19 35)",
+            "700": "oklch(52% .17 34)",
+            "800": "oklch(44% .14 33)",
+            "900": "oklch(36% .11 32)",
+            "950": "oklch(25% .07 30)",
+        },
+        "font": {
+            "subtle-light": "var(--color-base-500)",
+            "subtle-dark": "var(--color-base-400)",
+            "default-light": "var(--color-base-700)",
+            "default-dark": "var(--color-base-300)",
+            "important-light": "var(--color-base-900)",
+            "important-dark": "var(--color-base-100)",
+        },
     },
-}
-
-JAZZMIN_UI_TWEAKS = {
-    "theme": "flatly",
-    "default_theme_mode": "light",
 }
 
 MIDDLEWARE = [
