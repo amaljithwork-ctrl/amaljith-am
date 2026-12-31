@@ -1,7 +1,6 @@
 """Settings for the portfolio foundation."""
 import os
 from pathlib import Path
-from django.urls import reverse_lazy
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = (
@@ -99,14 +98,14 @@ UNFOLD = {
                 "separator": True,
                 "collapsible": False,
                 "items": [
-                    {"title": "Dashboard", "icon": "dashboard", "link": reverse_lazy("admin:index")},
-                    {"title": "Portfolio projects", "icon": "work", "link": reverse_lazy("admin:website_portfolioproject_changelist")},
-                    {"title": "Technologies and tools", "icon": "layers", "link": reverse_lazy("admin:website_technology_changelist")},
-                    {"title": "Experience", "icon": "work_history", "link": reverse_lazy("admin:website_experienceentry_changelist")},
-                    {"title": "Certifications", "icon": "workspace_premium", "link": reverse_lazy("admin:website_certification_changelist")},
-                    {"title": "Testimonials", "icon": "format_quote", "link": reverse_lazy("admin:website_testimonial_changelist")},
-                    {"title": "Contact messages", "icon": "mail", "link": reverse_lazy("admin:website_contactmessage_changelist")},
-                    {"title": "Portfolio settings", "icon": "settings", "link": reverse_lazy("admin:website_portfoliosettings_changelist")},
+                    {"title": "Dashboard", "icon": "dashboard", "link": "/admin/"},
+                    {"title": "Portfolio projects", "icon": "work", "link": "/admin/website/portfolioproject/"},
+                    {"title": "Technologies and tools", "icon": "layers", "link": "/admin/website/technology/"},
+                    {"title": "Experience", "icon": "work_history", "link": "/admin/website/experienceentry/"},
+                    {"title": "Certifications", "icon": "workspace_premium", "link": "/admin/website/certification/"},
+                    {"title": "Testimonials", "icon": "format_quote", "link": "/admin/website/testimonial/"},
+                    {"title": "Contact messages", "icon": "mail", "link": "/admin/website/contactmessage/"},
+                    {"title": "Portfolio settings", "icon": "settings", "link": "/admin/website/portfoliosettings/"},
                 ],
             },
             {
@@ -114,8 +113,8 @@ UNFOLD = {
                 "separator": True,
                 "collapsible": True,
                 "items": [
-                    {"title": "Users", "icon": "person", "link": reverse_lazy("admin:auth_user_changelist")},
-                    {"title": "Groups", "icon": "group", "link": reverse_lazy("admin:auth_group_changelist")},
+                    {"title": "Users", "icon": "person", "link": "/admin/auth/user/"},
+                    {"title": "Groups", "icon": "group", "link": "/admin/auth/group/"},
                 ],
             },
         ],
