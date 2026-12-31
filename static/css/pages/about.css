@@ -11,8 +11,12 @@
 .about-hero h1 em, .about-story h2 em, .about-section-heading h2 em, .about-contact h2 em { color: var(--color-muted); font-weight: 400; }
 .about-hero__lead { max-width: 34rem; margin: 1.5rem 0 0; color: #5f5b56; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.7; }
 .about-hero__facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-.about-hero__facts span { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .7rem; border: 1px solid #eadfd8; border-radius: var(--radius-pill); background: rgb(255 255 255 / 78%); color: #625d57; font-size: .68rem; }
+.about-hero__facts span, .about-hero__facts a { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .7rem; border: 1px solid #eadfd8; border-radius: var(--radius-pill); background: rgb(255 255 255 / 78%); color: #625d57; font-size: .68rem; }
+.about-hero__facts a { text-decoration: none; transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
+.about-hero__facts a:hover { border-color: #d9b6a3; background: #fff; }
 .about-hero__facts .icon { width: .9rem; height: .9rem; color: var(--color-accent-deep); }
+.about-hero__facts .social-brand-icon--google-developers { color: #4285f4; }
+.about-hero__profile-arrow { color: var(--color-muted) !important; }
 .about-hero .pill-button { margin-top: 1.6rem; }
 .about-hero__portrait-wrap { position: relative; min-height: 24rem; align-self: stretch; display: flex; align-items: end; justify-content: center; }
 .about-hero__portrait-glow { position: absolute; right: 2%; bottom: 4%; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #f8dccc 0%, #f8dccc 35%, rgb(248 220 204 / 0%) 71%); }

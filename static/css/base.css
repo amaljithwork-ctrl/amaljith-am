@@ -110,6 +110,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-accent); 
 .social-brand-icon--instagram { color: #c13584; stroke-width: 2; }
 .social-brand-icon--behance { color: #1769ff; fill: currentColor; stroke: none; }
 .social-brand-icon--freecodecamp { color: #0a0a23; fill: currentColor; stroke: none; }
+.social-brand-icon--google-developers { color: #4285f4; }
 .site-footer__watermark { position: absolute; z-index: 1; right: 0; bottom: 3.3rem; left: 0; overflow: hidden; color: rgb(53 41 57 / 30%); font-family: var(--font-display); font-size: clamp(7rem, 23vw, 20rem); letter-spacing: -.07em; line-height: .8; text-align: center; white-space: nowrap; pointer-events: none; }
 .site-footer__bottom { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; border-top: 1px solid rgb(255 255 255 / 48%); background: rgb(0 0 0 / 12%); }
 .site-footer__bottom-inner { min-height: 2.7rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
