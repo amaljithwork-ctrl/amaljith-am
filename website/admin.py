@@ -86,3 +86,9 @@ class TechnologyAdmin(admin.ModelAdmin):
     list_filter = ("is_active",)
     search_fields = ("name", "slug")
     prepopulated_fields = {"slug": ("name",)}
+    list_per_page = 40
+    fieldsets = (
+        ("Technology or tool", {"fields": ("name", "slug")}),
+        ("Brand mark", {"fields": ("logo_file", "logo_slug"), "description": "Upload the official SVG, PNG, or WebP logo. If there is no upload, the matching built-in brand mark is used."}),
+        ("Display", {"fields": ("is_active", "display_order"), "description": "Lower display order values appear earlier in the Home page marquee."}),
+    )

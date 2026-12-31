@@ -51,8 +51,10 @@ JAZZMIN_SETTINGS = {
     "copyright": "Amaljith A M",
     "show_ui_builder": False,
     "navigation_expanded": True,
+    "custom_css": "css/admin.css",
     "order_with_respect_to": [
         "website.portfolioproject",
+        "website.technology",
         "website.experienceentry",
         "website.testimonial",
         "website.contactmessage",
@@ -61,6 +63,7 @@ JAZZMIN_SETTINGS = {
     "icons": {
         "website": "fas fa-id-card",
         "website.portfolioproject": "fas fa-briefcase",
+        "website.technology": "fas fa-layer-group",
         "website.experienceentry": "fas fa-building",
         "website.testimonial": "fas fa-quote-right",
         "website.contactmessage": "fas fa-inbox",
@@ -70,7 +73,7 @@ JAZZMIN_SETTINGS = {
 
 JAZZMIN_UI_TWEAKS = {
     "theme": "flatly",
-    "default_theme_mode": "auto",
+    "default_theme_mode": "light",
 }
 
 MIDDLEWARE = [
